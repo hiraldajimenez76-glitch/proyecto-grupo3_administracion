@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Grupo 3 - NRC 27028</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.8em;
+            margin: 0;
+        }
+        .header h2 {
+            font-size: 1.5em;
+            margin: 10px 0;
+            color: #FFD700;
+        }
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .content {
+            display: flex;
+            padding: 0;
+        }
+        .map-area {
+            flex: 2;
+            padding: 20px;
+        }
+        .legend-panel {
+            flex: 1;
+            background: #f8f9fa;
+            padding: 25px;
+            border-left: 3px solid #4CAF50;
+            max-width: 350px;
+            overflow-y: auto;
+        }
+        .map-container {
+            width: 100%;
+            height: 650px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .footer {
+            background: #343a40;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            margin: 10px;
+            background: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Estilos para la leyenda */
+        .legend-section {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        .legend-title {
+            color: #1E3C72;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #4CAF50;
+        }
+        .legend-item {
+            margin: 8px 0;
+            padding: 8px;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #4CAF50;
+        }
+        .color-box {
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            margin-right: 10px;
+            border-radius: 3px;
+            vertical-align: middle;
+        }
+        .red {
+            background-color: rgba(255, 50, 50, 0.7);
+        }
+        .gold {
+            background-color: rgba(255, 215, 0, 0.9);
+        }
+        
+        @media (max-width: 1200px) {
+            .content { flex-direction: column; }
+            .legend-panel { max-width: 100%; }
+        }
+    </style>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌍 PROYECTO: MAPA DE COMERCIO INTERNACIONAL</h1>
+            <h2>GRUPO 3 - NRC 27028</h2>
+            <p>Análisis de Flujos Comerciales Mundiales | 11/12/2025</p>
+        </div>
+        
+        <div class="content">
+            <div class="map-area">
+                <div class="map-container" id="mapa"></div>
+            </div>
+            
+            <div class="legend-panel">
+                <!-- LEYENDA DEL GRUPO 3 -->
+                <div class="legend-section">
+                    <div class="legend-title">📊 LEYENDA - GRUPO 3</div>
+                    
+                    <div class="legend-section">
+                        <h3>💰 CATEGORÍAS DE MONTO</h3>
+                        <div class="legend-item">• <b>> $500B USD:</b> USA — China</div>
+                        <div class="legend-item">• <b>$300-$500B USD:</b> Canadá — USA</div>
+                        <div class="legend-item">• <b>$100-$500B USD:</b> Alemania — USA</div>
+                        <div class="legend-item">• <b>< $100B USD:</b> Chile — China</div>
+                    </div>
+                    
+                    <div class="legend-section">
+                        <h3>🌍 PAÍSES POR FLUJOS</h3>
+                        <div class="legend-item">• <b>+5 flujos:</b> USA, China, Alemania</div>
+                        <div class="legend-item">• <b>2-4 flujos:</b> Japón, Reino Unido</div>
+                        <div class="legend-item">• <b>1 flujo:</b> Perú, Argentina</div>
+                        <div class="legend-item">• <b>Ecuador (destacado):</b></div>
+                        <div class="legend-item" style="margin-left: 20px;">Exportador especial</div>
+                    </div>
+                    
+                    <div class="legend-section">
+                        <h3>🎨 SÍMBOLOS</h3>
+                        <div class="legend-item">
+                            <span class="color-box red"></span> Flujos generales
+                        </div>
+                        <div class="legend-item">
+                            <span class="color-box gold"></span> Flujos de Ecuador
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- INFORMACIÓN DEL PROYECTO -->
+                <div class="legend-section">
+                    <h3>📋 Información del Proyecto</h3>
+                    <p><strong>Integrantes:</strong> Anghely Ojeda y equipo</p>
+                    <p><strong>Materia:</strong> Análisis de Datos Económicos</p>
+                    <p><strong>Fecha:</strong> 11/12/2025</p>
+                </div>
+                
+                <!-- OBJETIVOS -->
+                <div class="legend-section">
+                    <h3>🎯 Objetivos</h3>
+                    <div class="legend-item">• Visualizar flujos comerciales principales</div>
+                    <div class="legend-item">• Analizar relaciones comerciales entre países</div>
+                    <div class="legend-item">• Destacar el rol de Ecuador en comercio internacional</div>
+                    <div class="legend-item">• Crear herramienta interactiva para análisis</div>
+                </div>
+                
+                <!-- DATOS INCLUIDOS -->
+                <div class="legend-section">
+                    <h3>📊 Datos Incluidos</h3>
+                    <div class="legend-item">• 12 flujos comerciales principales</div>
+                    <div class="legend-item">• 16 países analizados</div>
+                    <div class="legend-item">• Montos desde $32B hasta $550B USD</div>
+                    <div class="legend-item">• Productos principales por país</div>
+                </div>
+                
+                <!-- BOTONES -->
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="ENTREGA_GRUPO3_NRC27028.html" download class="btn">📥 Descargar Mapa</a>
+                    <a href="README.md" download class="btn">📄 Descargar README</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 - Grupo 3 - NRC 27028 | Universidad [Nombre]</p>
+            <p>Herramientas: Python, Plotly, Pandas | Datos: WTO, Bancos Centrales</p>
+        </div>
+    </div>
+    
+    <script>
+        // Datos del mapa
+        const data = [{"hoverinfo": "text", "hoverlabel": {"bgcolor": "white", "bordercolor": "black", "font": {"size": 14}}, "lat": [39.8283, 35.8617], "line": {"color": "rgba(255, 50, 50, 0.7)", "width": 11.0}, "lon": [-98.5795, 104.1954], "mode": "lines", "opacity": 0.8, "showlegend": false, "text": "<b>📦 FLUJO COMERCIAL</b><br><br><b>De:</b> USA<br><b>A:</b> China<br><b>Valor:</b> $550.0 mil millones USD<br><b>Producto:</b> Tecnología<br><b>Detalle:</b> Exportación de chips y software<br><br><i>GRUPO 3 - NRC 27028</i>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "white", "bordercolor": "black", "font": {"size": 14}}, "lat": [35.8617, 39.8283], "line": {"color": "rgba(255, 50, 50, 0.7)", "width": 9.6}, "lon": [104.1954, -98.5795], "mode": "lines", "opacity": 0.8, "showlegend": false, "text": "<b>📦 FLUJO COMERCIAL</b><br><br><b>De:</b> China<br><b>A:</b> USA<br><b>Valor:</b> $480.0 mil millones USD<br><b>Producto:</b> Electrónica<br><b>Detalle:</b> Teléfonos y componentes electrónicos<br><br><i>GRUPO 3 - NRC 27028</i>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "white", "bordercolor": "black", "font": {"size": 14}}, "lat": [51.1657, 39.8283], "line": {"color": "rgba(255, 50, 50, 0.7)", "width": 4.4}, "lon": [10.4515, -98.5795], "mode": "lines", "opacity": 0.8, "showlegend": false, "text": "<b>📦 FLUJO COMERCIAL</b><br><br><b>De:</b> Germany<br><b>A:</b> USA<br><b>Valor:</b> $220.0 mil millones USD<br><b>Producto:</b> Automóviles<br><b>Detalle:</b> Vehículos premium y maquinaria<br><br><i>GRUPO 3 - NRC 27028</i>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "white", "bordercolor": "black", "font": {"size": 14}}, "lat": [-1.8312, 39.8283], "line": {"color": "rgba(255, 215, 0, 0.9)", "width": 5}, "lon": [-78.1834, -98.5795], "mode": "lines", "opacity": 0.8, "showlegend": false, "text": "<b>📦 FLUJO COMERCIAL</b><br><br><b>De:</b> Ecuador<br><b>A:</b> USA<br><b>Valor:</b> $12.5 mil millones USD<br><b>Producto:</b> Petróleo<br><b>Detalle:</b> Petróleo crudo y derivados<br><br><i>GRUPO 3 - NRC 27028</i>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "white", "bordercolor": "black", "font": {"size": 14}}, "lat": [-14.235, 35.8617], "line": {"color": "rgba(255, 50, 50, 0.7)", "width": 2}, "lon": [-51.9253, 104.1954], "mode": "lines", "opacity": 0.8, "showlegend": false, "text": "<b>📦 FLUJO COMERCIAL</b><br><br><b>De:</b> Brazil<br><b>A:</b> China<br><b>Valor:</b> $75.0 mil millones USD<br><b>Producto:</b> Soja<br><b>Detalle:</b> Soja y productos agrícolas<br><br><i>GRUPO 3 - NRC 27028</i>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "white", "bordercolor": "black", "font": {"size": 14}}, "lat": [23.6345, 39.8283], "line": {"color": "rgba(255, 50, 50, 0.7)", "width": 7.8}, "lon": [-102.5528, -98.5795], "mode": "lines", "opacity": 0.8, "showlegend": false, "text": "<b>📦 FLUJO COMERCIAL</b><br><br><b>De:</b> Mexico<br><b>A:</b> USA<br><b>Valor:</b> $390.0 mil millones USD<br><b>Producto:</b> Manufactura<br><b>Detalle:</b> Automóviles y partes<br><br><i>GRUPO 3 - NRC 27028</i>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "white", "bordercolor": "black", "font": {"size": 14}}, "lat": [36.2048, 39.8283], "line": {"color": "rgba(255, 50, 50, 0.7)", "width": 2.8}, "lon": [138.2529, -98.5795], "mode": "lines", "opacity": 0.8, "showlegend": false, "text": "<b>📦 FLUJO COMERCIAL</b><br><br><b>De:</b> Japan<br><b>A:</b> USA<br><b>Valor:</b> $140.0 mil millones USD<br><b>Producto:</b> Automóviles<br><b>Detalle:</b> Vehículos Toyota y Honda<br><br><i>GRUPO 3 - NRC 27028</i>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "white", "bordercolor": "black", "font": {"size": 14}}, "lat": [55.3781, 39.8283], "line": {"color": "rgba(255, 50, 50, 0.7)", "width": 2}, "lon": [-3.436, -98.5795], "mode": "lines", "opacity": 0.8, "showlegend": false, "text": "<b>📦 FLUJO COMERCIAL</b><br><br><b>De:</b> UK<br><b>A:</b> USA<br><b>Valor:</b> $95.0 mil millones USD<br><b>Producto:</b> Servicios<br><b>Detalle:</b> Servicios financieros y seguros<br><br><i>GRUPO 3 - NRC 27028</i>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "white", "bordercolor": "black", "font": {"size": 14}}, "lat": [46.6034, 51.1657], "line": {"color": "rgba(255, 50, 50, 0.7)", "width": 2.4}, "lon": [1.8883, 10.4515], "mode": "lines", "opacity": 0.8, "showlegend": false, "text": "<b>📦 FLUJO COMERCIAL</b><br><br><b>De:</b> France<br><b>A:</b> Germany<br><b>Valor:</b> $120.0 mil millones USD<br><b>Producto:</b> Aeronáutica<br><b>Detalle:</b> Aviones Airbus y componentes<br><br><i>GRUPO 3 - NRC 27028</i>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "white", "bordercolor": "black", "font": {"size": 14}}, "lat": [56.1304, 39.8283], "line": {"color": "rgba(255, 50, 50, 0.7)", "width": 7.2}, "lon": [-106.3468, -98.5795], "mode": "lines", "opacity": 0.8, "showlegend": false, "text": "<b>📦 FLUJO COMERCIAL</b><br><br><b>De:</b> Canada<br><b>A:</b> USA<br><b>Valor:</b> $360.0 mil millones USD<br><b>Producto:</b> Petróleo<br><b>Detalle:</b> Petróleo y gas natural<br><br><i>GRUPO 3 - NRC 27028</i>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "white", "bordercolor": "black", "font": {"size": 14}}, "lat": [-35.6751, 35.8617], "line": {"color": "rgba(255, 50, 50, 0.7)", "width": 2}, "lon": [-71.543, 104.1954], "mode": "lines", "opacity": 0.8, "showlegend": false, "text": "<b>📦 FLUJO COMERCIAL</b><br><br><b>De:</b> Chile<br><b>A:</b> China<br><b>Valor:</b> $45.0 mil millones USD<br><b>Producto:</b> Cobre<br><b>Detalle:</b> Cobre refinado y mineral<br><br><i>GRUPO 3 - NRC 27028</i>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "white", "bordercolor": "black", "font": {"size": 14}}, "lat": [4.5709, 39.8283], "line": {"color": "rgba(255, 50, 50, 0.7)", "width": 2}, "lon": [-74.2973, -98.5795], "mode": "lines", "opacity": 0.8, "showlegend": false, "text": "<b>📦 FLUJO COMERCIAL</b><br><br><b>De:</b> Colombia<br><b>A:</b> USA<br><b>Valor:</b> $32.0 mil millones USD<br><b>Producto:</b> Café<br><b>Detalle:</b> Café arábigo de alta calidad<br><br><i>GRUPO 3 - NRC 27028</i>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "lightblue", "font": {"size": 12}}, "lat": [39.8283], "lon": [-98.5795], "marker": {"color": "#003366", "line": {"color": "white", "width": 2}, "size": 22}, "mode": "markers", "showlegend": false, "text": "<b>USA</b><br>Principales exportador", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "lightblue", "font": {"size": 12}}, "lat": [56.1304], "lon": [-106.3468], "marker": {"color": "#1E90FF", "line": {"color": "white", "width": 2}, "size": 15}, "mode": "markers", "showlegend": false, "text": "<b>Canada</b>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "lightblue", "font": {"size": 12}}, "lat": [23.6345], "lon": [-102.5528], "marker": {"color": "#1E90FF", "line": {"color": "white", "width": 2}, "size": 15}, "mode": "markers", "showlegend": false, "text": "<b>Mexico</b>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "lightblue", "font": {"size": 12}}, "lat": [-14.235], "lon": [-51.9253], "marker": {"color": "#1E90FF", "line": {"color": "white", "width": 2}, "size": 15}, "mode": "markers", "showlegend": false, "text": "<b>Brazil</b>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "lightblue", "font": {"size": 12}}, "lat": [-38.4161], "lon": [-63.6167], "marker": {"color": "#1E90FF", "line": {"color": "white", "width": 2}, "size": 15}, "mode": "markers", "showlegend": false, "text": "<b>Argentina</b>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "lightblue", "font": {"size": 12}}, "lat": [-35.6751], "lon": [-71.543], "marker": {"color": "#1E90FF", "line": {"color": "white", "width": 2}, "size": 15}, "mode": "markers", "showlegend": false, "text": "<b>Chile</b>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "lightblue", "font": {"size": 12}}, "lat": [4.5709], "lon": [-74.2973], "marker": {"color": "#1E90FF", "line": {"color": "white", "width": 2}, "size": 15}, "mode": "markers", "showlegend": false, "text": "<b>Colombia</b>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "lightblue", "font": {"size": 12}}, "lat": [-1.8312], "lon": [-78.1834], "marker": {"color": "#FFD700", "line": {"color": "white", "width": 2}, "size": 25}, "mode": "markers", "showlegend": false, "text": "<b>🇪🇨 Ecuador</b><br>Capital: Quito<br>Exporta: Petróleo, banano", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "lightblue", "font": {"size": 12}}, "lat": [-9.19], "lon": [-75.0152], "marker": {"color": "#1E90FF", "line": {"color": "white", "width": 2}, "size": 15}, "mode": "markers", "showlegend": false, "text": "<b>Peru</b>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "lightblue", "font": {"size": 12}}, "lat": [51.1657], "lon": [10.4515], "marker": {"color": "#003366", "line": {"color": "white", "width": 2}, "size": 22}, "mode": "markers", "showlegend": false, "text": "<b>Germany</b><br>Principales exportador", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "lightblue", "font": {"size": 12}}, "lat": [55.3781], "lon": [-3.436], "marker": {"color": "#1E90FF", "line": {"color": "white", "width": 2}, "size": 15}, "mode": "markers", "showlegend": false, "text": "<b>UK</b>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "lightblue", "font": {"size": 12}}, "lat": [46.6034], "lon": [1.8883], "marker": {"color": "#1E90FF", "line": {"color": "white", "width": 2}, "size": 15}, "mode": "markers", "showlegend": false, "text": "<b>France</b>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "lightblue", "font": {"size": 12}}, "lat": [41.8719], "lon": [12.5674], "marker": {"color": "#1E90FF", "line": {"color": "white", "width": 2}, "size": 15}, "mode": "markers", "showlegend": false, "text": "<b>Italy</b>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "lightblue", "font": {"size": 12}}, "lat": [35.8617], "lon": [104.1954], "marker": {"color": "#003366", "line": {"color": "white", "width": 2}, "size": 22}, "mode": "markers", "showlegend": false, "text": "<b>China</b><br>Principales exportador", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "lightblue", "font": {"size": 12}}, "lat": [36.2048], "lon": [138.2529], "marker": {"color": "#1E90FF", "line": {"color": "white", "width": 2}, "size": 15}, "mode": "markers", "showlegend": false, "text": "<b>Japan</b>", "type": "scattergeo"}, {"hoverinfo": "text", "hoverlabel": {"bgcolor": "lightblue", "font": {"size": 12}}, "lat": [20.5937], "lon": [78.9629], "marker": {"color": "#1E90FF", "line": {"color": "white", "width": 2}, "size": 15}, "mode": "markers", "showlegend": false, "text": "<b>India</b>", "type": "scattergeo"}];
+        const layout = {"template": {"data": {"histogram2dcontour": [{"type": "histogram2dcontour", "colorbar": {"outlinewidth": 0, "ticks": ""}, "colorscale": [[0.0, "#0d0887"], [0.1111111111111111, "#46039f"], [0.2222222222222222, "#7201a8"], [0.3333333333333333, "#9c179e"], [0.4444444444444444, "#bd3786"], [0.5555555555555556, "#d8576b"], [0.6666666666666666, "#ed7953"], [0.7777777777777778, "#fb9f3a"], [0.8888888888888888, "#fdca26"], [1.0, "#f0f921"]]}], "choropleth": [{"type": "choropleth", "colorbar": {"outlinewidth": 0, "ticks": ""}}], "histogram2d": [{"type": "histogram2d", "colorbar": {"outlinewidth": 0, "ticks": ""}, "colorscale": [[0.0, "#0d0887"], [0.1111111111111111, "#46039f"], [0.2222222222222222, "#7201a8"], [0.3333333333333333, "#9c179e"], [0.4444444444444444, "#bd3786"], [0.5555555555555556, "#d8576b"], [0.6666666666666666, "#ed7953"], [0.7777777777777778, "#fb9f3a"], [0.8888888888888888, "#fdca26"], [1.0, "#f0f921"]]}], "heatmap": [{"type": "heatmap", "colorbar": {"outlinewidth": 0, "ticks": ""}, "colorscale": [[0.0, "#0d0887"], [0.1111111111111111, "#46039f"], [0.2222222222222222, "#7201a8"], [0.3333333333333333, "#9c179e"], [0.4444444444444444, "#bd3786"], [0.5555555555555556, "#d8576b"], [0.6666666666666666, "#ed7953"], [0.7777777777777778, "#fb9f3a"], [0.8888888888888888, "#fdca26"], [1.0, "#f0f921"]]}], "contourcarpet": [{"type": "contourcarpet", "colorbar": {"outlinewidth": 0, "ticks": ""}}], "contour": [{"type": "contour", "colorbar": {"outlinewidth": 0, "ticks": ""}, "colorscale": [[0.0, "#0d0887"], [0.1111111111111111, "#46039f"], [0.2222222222222222, "#7201a8"], [0.3333333333333333, "#9c179e"], [0.4444444444444444, "#bd3786"], [0.5555555555555556, "#d8576b"], [0.6666666666666666, "#ed7953"], [0.7777777777777778, "#fb9f3a"], [0.8888888888888888, "#fdca26"], [1.0, "#f0f921"]]}], "surface": [{"type": "surface", "colorbar": {"outlinewidth": 0, "ticks": ""}, "colorscale": [[0.0, "#0d0887"], [0.1111111111111111, "#46039f"], [0.2222222222222222, "#7201a8"], [0.3333333333333333, "#9c179e"], [0.4444444444444444, "#bd3786"], [0.5555555555555556, "#d8576b"], [0.6666666666666666, "#ed7953"], [0.7777777777777778, "#fb9f3a"], [0.8888888888888888, "#fdca26"], [1.0, "#f0f921"]]}], "mesh3d": [{"type": "mesh3d", "colorbar": {"outlinewidth": 0, "ticks": ""}}], "scatter": [{"fillpattern": {"fillmode": "overlay", "size": 10, "solidity": 0.2}, "type": "scatter"}], "parcoords": [{"type": "parcoords", "line": {"colorbar": {"outlinewidth": 0, "ticks": ""}}}], "scatterpolargl": [{"type": "scatterpolargl", "marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}}], "bar": [{"error_x": {"color": "#2a3f5f"}, "error_y": {"color": "#2a3f5f"}, "marker": {"line": {"color": "#E5ECF6", "width": 0.5}, "pattern": {"fillmode": "overlay", "size": 10, "solidity": 0.2}}, "type": "bar"}], "scattergeo": [{"type": "scattergeo", "marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}}], "scatterpolar": [{"type": "scatterpolar", "marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}}], "histogram": [{"marker": {"pattern": {"fillmode": "overlay", "size": 10, "solidity": 0.2}}, "type": "histogram"}], "scattergl": [{"type": "scattergl", "marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}}], "scatter3d": [{"type": "scatter3d", "line": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}}], "scattermap": [{"type": "scattermap", "marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}}], "scattermapbox": [{"type": "scattermapbox", "marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}}], "scatterternary": [{"type": "scatterternary", "marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}}], "scattercarpet": [{"type": "scattercarpet", "marker": {"colorbar": {"outlinewidth": 0, "ticks": ""}}}], "carpet": [{"aaxis": {"endlinecolor": "#2a3f5f", "gridcolor": "white", "linecolor": "white", "minorgridcolor": "white", "startlinecolor": "#2a3f5f"}, "baxis": {"endlinecolor": "#2a3f5f", "gridcolor": "white", "linecolor": "white", "minorgridcolor": "white", "startlinecolor": "#2a3f5f"}, "type": "carpet"}], "table": [{"cells": {"fill": {"color": "#EBF0F8"}, "line": {"color": "white"}}, "header": {"fill": {"color": "#C8D4E3"}, "line": {"color": "white"}}, "type": "table"}], "barpolar": [{"marker": {"line": {"color": "#E5ECF6", "width": 0.5}, "pattern": {"fillmode": "overlay", "size": 10, "solidity": 0.2}}, "type": "barpolar"}], "pie": [{"automargin": true, "type": "pie"}]}, "layout": {"autotypenumbers": "strict", "colorway": ["#636efa", "#EF553B", "#00cc96", "#ab63fa", "#FFA15A", "#19d3f3", "#FF6692", "#B6E880", "#FF97FF", "#FECB52"], "font": {"color": "#2a3f5f"}, "hovermode": "closest", "hoverlabel": {"align": "left"}, "paper_bgcolor": "white", "plot_bgcolor": "#E5ECF6", "polar": {"bgcolor": "#E5ECF6", "angularaxis": {"gridcolor": "white", "linecolor": "white", "ticks": ""}, "radialaxis": {"gridcolor": "white", "linecolor": "white", "ticks": ""}}, "ternary": {"bgcolor": "#E5ECF6", "aaxis": {"gridcolor": "white", "linecolor": "white", "ticks": ""}, "baxis": {"gridcolor": "white", "linecolor": "white", "ticks": ""}, "caxis": {"gridcolor": "white", "linecolor": "white", "ticks": ""}}, "coloraxis": {"colorbar": {"outlinewidth": 0, "ticks": ""}}, "colorscale": {"sequential": [[0.0, "#0d0887"], [0.1111111111111111, "#46039f"], [0.2222222222222222, "#7201a8"], [0.3333333333333333, "#9c179e"], [0.4444444444444444, "#bd3786"], [0.5555555555555556, "#d8576b"], [0.6666666666666666, "#ed7953"], [0.7777777777777778, "#fb9f3a"], [0.8888888888888888, "#fdca26"], [1.0, "#f0f921"]], "sequentialminus": [[0.0, "#0d0887"], [0.1111111111111111, "#46039f"], [0.2222222222222222, "#7201a8"], [0.3333333333333333, "#9c179e"], [0.4444444444444444, "#bd3786"], [0.5555555555555556, "#d8576b"], [0.6666666666666666, "#ed7953"], [0.7777777777777778, "#fb9f3a"], [0.8888888888888888, "#fdca26"], [1.0, "#f0f921"]], "diverging": [[0, "#8e0152"], [0.1, "#c51b7d"], [0.2, "#de77ae"], [0.3, "#f1b6da"], [0.4, "#fde0ef"], [0.5, "#f7f7f7"], [0.6, "#e6f5d0"], [0.7, "#b8e186"], [0.8, "#7fbc41"], [0.9, "#4d9221"], [1, "#276419"]]}, "xaxis": {"gridcolor": "white", "linecolor": "white", "ticks": "", "title": {"standoff": 15}, "zerolinecolor": "white", "automargin": true, "zerolinewidth": 2}, "yaxis": {"gridcolor": "white", "linecolor": "white", "ticks": "", "title": {"standoff": 15}, "zerolinecolor": "white", "automargin": true, "zerolinewidth": 2}, "scene": {"xaxis": {"backgroundcolor": "#E5ECF6", "gridcolor": "white", "linecolor": "white", "showbackground": true, "ticks": "", "zerolinecolor": "white", "gridwidth": 2}, "yaxis": {"backgroundcolor": "#E5ECF6", "gridcolor": "white", "linecolor": "white", "showbackground": true, "ticks": "", "zerolinecolor": "white", "gridwidth": 2}, "zaxis": {"backgroundcolor": "#E5ECF6", "gridcolor": "white", "linecolor": "white", "showbackground": true, "ticks": "", "zerolinecolor": "white", "gridwidth": 2}}, "shapedefaults": {"line": {"color": "#2a3f5f"}}, "annotationdefaults": {"arrowcolor": "#2a3f5f", "arrowhead": 0, "arrowwidth": 1}, "geo": {"bgcolor": "white", "landcolor": "#E5ECF6", "subunitcolor": "white", "showland": true, "showlakes": true, "lakecolor": "white"}, "title": {"x": 0.05}, "mapbox": {"style": "light"}}}, "title": {"text": "<span style='font-size:28px'>🌍 MAPA INTERACTIVO DE COMERCIO MUNDIAL</span><br><span style='font-size:20px'><b>GRUPO 3 - NRC 27028</b></span><br><span style='font-size:16px; color:#666'>PASA EL MOUSE SOBRE LAS LÍNEAS PARA VER INFORMACIÓN</span>", "x": 0.5, "xanchor": "center", "y": 0.97}, "geo": {"projection": {"type": "natural earth", "scale": 1.1}, "center": {"lat": 10, "lon": -60}, "lataxis": {"range": [-60, 80]}, "lonaxis": {"range": [-180, 180]}, "showframe": true, "showcoastlines": true, "showcountries": true, "countrycolor": "rgba(150, 150, 150, 0.3)", "coastlinecolor": "rgba(100, 100, 100, 0.8)", "landcolor": "rgba(230, 230, 230, 0.3)", "oceancolor": "rgba(200, 220, 255, 0.2)"}, "margin": {"l": 50, "r": 50, "t": 120, "b": 80}, "hovermode": "closest", "height": 800};
+        
+        // Crear el mapa
+        Plotly.newPlot('mapa', data, layout);
+        
+        // Añadir interacción adicional
+        document.getElementById('mapa').on('plotly_hover', function(eventData) {
+            console.log('Información mostrada:', eventData.points[0]?.text);
+        });
+        
+        // Instrucciones para el usuario
+        console.log('✅ Mapa del Grupo 3 cargado correctamente');
+        console.log('📌 Instrucciones: Pasa el mouse sobre las líneas para ver información detallada');
+    </script>
+</body>
+</html>

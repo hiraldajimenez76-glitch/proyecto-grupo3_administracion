@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grupo 3 - NRC 27028 - Mapa Comercial</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            color: #1E3C72;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            text-align: left;
+            border-left: 5px solid #4CAF50;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            margin: 15px;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.5);
+        }
+        .btn-secondary {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+        }
+        .btn-secondary:hover {
+            box-shadow: 0 10px 25px rgba(33, 150, 243, 0.5);
+        }
+        .features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .feature {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 200px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid #e0e0e0;
+        }
+        .feature-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .warning {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            color: #856404;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-globe-americas"></i> PROYECTO GRUPO 3</h1>
+        <p class="subtitle">NRC 27028 - Análisis de Comercio Internacional</p>
+        
+        <div class="warning">
+            <i class="fas fa-exclamation-triangle"></i>
+            <strong>Si ves el README en lugar del mapa:</strong> Haz clic en el botón verde abajo
+        </div>
+        
+        <div class="card">
+            <h2><i class="fas fa-info-circle"></i> Información del Proyecto</h2>
+            <p><strong>Integrantes:</strong> Anghely Ojeda y equipo</p>
+            <p><strong>Materia:</strong> Análisis de Datos Económicos</p>
+            <p><strong>Fecha:</strong> Diciembre 2024</p>
+            <p><strong>Objetivo:</strong> Visualizar flujos comerciales mundiales de forma interactiva</p>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon" style="color: #e74c3c;">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <h3>Flujos Comerciales</h3>
+                <p>12 rutas principales entre países</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon" style="color: #f39c12;">
+                    <i class="fas fa-mouse-pointer"></i>
+                </div>
+                <h3>Interactivo</h3>
+                <p>Hover para ver detalles</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon" style="color: #3498db;">
+                    <i class="fas fa-ecuador"></i>
+                </div>
+                <h3>Ecuador Destacado</h3>
+                <p>Flujos en color dorado</p>
+            </div>
+        </div>
+        
+        <div style="margin: 30px 0;">
+            <a href="TAREA_PROFESIONAL_GRUPO3.html" class="btn">
+                <i class="fas fa-play-circle"></i> VER MAPA INTERACTIVO
+            </a>
+            <br>
+            <a href="README.md" class="btn btn-secondary">
+                <i class="fas fa-file-alt"></i> VER DOCUMENTACIÓN
+            </a>
+        </div>
+        
+        <div style="margin-top: 30px; color: #666; font-size: 0.9em;">
+            <p><i class="fas fa-laptop-code"></i> Desarrollado con Python, Plotly y Pandas</p>
+            <p><i class="fas fa-graduation-cap"></i> Universidad - Grupo 3 - NRC 27028</p>
+        </div>
+    </div>
+    
+    <script>
+        // Estadísticas de acceso
+        console.log('🚀 Proyecto Grupo 3 - NRC 27028 cargado');
+        console.log('📍 Accede directamente al mapa: TAREA_PROFESIONAL_GRUPO3.html');
+        
+        // Contador de redirección automática opcional
+        let count = 5;
+        const countdown = setInterval(() => {
+            count--;
+            if (count <= 0) {
+                clearInterval(countdown);
+                window.location.href = "TAREA_PROFESIONAL_GRUPO3.html";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
